@@ -1,0 +1,36 @@
+[
+  {
+    "name": "complete-valid.pdf",
+    "supplier": "Northbridge Municipal Supplies",
+    "invoiceNumber": "NMS-2026-001",
+    "invoiceDate": "2026-12-10",
+    "dueDate": "2027-01-10",
+    "subtotal": 1000,
+    "tax": 200,
+    "charges": 0,
+    "discounts": 0,
+    "total": 1200,
+    "currency": "GBP"
+  },
+  {
+    "name": "missing-information.pdf",
+    "supplier": null,
+    "invoiceNumber": null,
+    "invoiceDate": null,
+    "total": null,
+    "currency": "GBP"
+  },
+  {
+    "name": "duplicate-test.pdf",
+    "supplier": "Northbridge Municipal Supplies",
+    "invoiceNumber": "NMS-2026-001",
+    "total": 1200,
+    "currency": "GBP"
+  },
+  {
+    "name": "scanned-invoice.pdf",
+    "supplier": "Harbor Street Office Solutions",
+    "invoiceNumber": "HSOS-778",
+    "note": "Scanned-image fixture; OCR fallback is used when extractable text is insufficient."
+  }
+]

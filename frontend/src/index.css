@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply m-0 bg-slate-50 font-sans text-slate-800 antialiased; }
+  button, input, select, textarea { @apply outline-none; }
+}
+
+@layer components {
+  .sidebar { @apply fixed inset-y-0 left-0 z-40 w-[248px] bg-navy text-white transition-transform duration-200; }
+  .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white; }
+  .nav-link-active { @apply bg-blue-600 text-white shadow-sm hover:bg-blue-600; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50; }
+  .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 bg-white px-4 py-2.5 text-sm font-semibold text-rose-600 transition hover:bg-rose-50; }
+  .input { @apply h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100; }
+  textarea.input { @apply h-auto py-2.5; }
+  .field-label { @apply block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .status { @apply inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize; }
+  .status-blue { @apply bg-blue-50 text-blue-700; }
+  .status-green { @apply bg-emerald-50 text-emerald-700; }
+  .status-red { @apply bg-rose-50 text-rose-700; }
+  .status-amber { @apply bg-amber-50 text-amber-700; }
+  .error-banner { @apply rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700; }
+}
