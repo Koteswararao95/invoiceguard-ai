@@ -93,11 +93,26 @@ npm install
 npm run dev
 ```
 
+### Vercel frontend deployment
+
+Deploy the `frontend` directory as a Vite project. Use `npm run build` as the build command and `dist` as the output directory. After deploying the backend, set this Vercel environment variable and redeploy:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_URL` | `https://<your-backend-host>/api` |
+
+This value is a public API URL, not a secret. The frontend defaults to `/api` for local development. Do not put database credentials, AI keys, or `JWT_SECRET` in Vercel's frontend variables.
+
+The Express backend must be hosted separately. Configure its environment on the backend host: `MONGODB_URI`, `JWT_SECRET`, `FRONTEND_URL` (the deployed Vercel origin), and the selected AI provider/key. Let the host provide `PORT` when applicable. Set the Vercel `VITE_API_URL` only after you know the backend's public HTTPS URL.
+
+The backend currently stores uploaded PDFs on its local filesystem. Free web-service filesystems can be ephemeral, so uploaded invoices may disappear after restarts or redeploys. Use synthetic invoices for a demo; do not deploy real council invoices until persistent, access-controlled file storage and the council's data-handling approval are in place. Scanned-PDF OCR also requires Poppler's `pdftoppm` binary on the backend host.
+
 ## Environment variables
 
 | Variable | Purpose |
 |---|---|
 | `PORT` | Backend port, default 5000 |
+| `VITE_API_URL` | Public API base URL for the deployed Vite frontend; include `/api` |
 | `MONGODB_URI` | MongoDB connection string |
 | `FRONTEND_URL` | Allowed frontend origin |
 | `JWT_SECRET` | Private signing secret for authentication tokens; at least 32 characters |

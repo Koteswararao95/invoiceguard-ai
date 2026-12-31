@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const api = axios.create({
+  baseURL: configuredApiUrl ? configuredApiUrl.replace(/\/+$/, '') : '/api'
+});
 
 api.interceptors.request.use((config) => {
   const token = sessionStorage.getItem('invoiceguard.token');
