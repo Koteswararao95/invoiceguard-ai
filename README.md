@@ -1,4 +1,5 @@
 # InvoiceGuard AI
+AI-assisted invoice processing with PDF extraction, validation, duplicate checks, and human review.
 
 InvoiceGuard AI is a full-stack accounts-payable web application for uploading supplier invoice PDFs, extracting and editing invoice data, validating results, detecting duplicates, and approving or rejecting invoices for clerical review.
 
